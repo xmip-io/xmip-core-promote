@@ -12,12 +12,15 @@ each is compiled once, never per Message:
 - what a step configures: a `Promotion`, the standard Promote unit's
   (`xmip-core-unit`), a property and where its value is read — a path into
   the content compiled through the path engine (XPath, JSONPath, the
-  content selector, an index for a CSV column, a segment and element for
-  EDI, a field for HL7 v2, a regular expression), or a value the context
-  holds under another name, a header the transport set.
+  Content Selector, an index for a CSV (comma-separated values) column, a
+  segment and element for EDI (electronic data interchange), a field for
+  HL7 v2 (Health Level Seven version 2), a regular expression), or a value the context holds under another
+  name, a header the transport set. No node runs a Promote step yet: steps
+  on Ports and Locations are
+  [decided, not built](../../../../doc/architecture/estate-map.md#artifact-steps).
 
-The content selector language, `doc/content-selector.md` beside this file,
-is the `dot` path technology (`xmip-core-path-dot`). A path reads the
+The Content Selector language, [content-selector.md](doc/content-selector.md)
+beside this file, is the `dot` path technology (`xmip-core-path-dot`). A path reads the
 content in the form its language parses, once per Message however many
 paths read it, so a promotion holds what that form holds: the document,
 for XPath and JSONPath. Demotion, the reverse direction, is
