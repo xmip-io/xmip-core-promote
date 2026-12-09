@@ -33,7 +33,8 @@ pub const DECLARATION: &Declaration = &Declaration {
                 name: "language",
                 kind: Kind::Text,
                 presence: Presence::Required,
-                meaning: "The path language the value is read with, or context for a value the context holds.",
+                meaning: "The path language the value is read with, or context for a value the \
+                          context holds.",
                 applies: Applies::Both,
             },
             Setting {

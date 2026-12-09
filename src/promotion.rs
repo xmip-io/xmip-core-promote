@@ -52,6 +52,10 @@ impl Promotion {
     ///
     /// # Errors
     /// The content is not in the form the path reads.
+    #[expect(
+        clippy::similar_names,
+        reason = "the content and the context are the two places a value is read, as named"
+    )]
     pub fn read(
         &self,
         content: &Content<'_>,
@@ -68,6 +72,10 @@ impl Promotion {
     ///
     /// # Errors
     /// As [`Promotion::read`].
+    #[expect(
+        clippy::similar_names,
+        reason = "the content and the context are the two places a value is read, as named"
+    )]
     pub fn promote(
         &self,
         content: &Content<'_>,
@@ -122,7 +130,9 @@ mod tests {
         let content = Content::of(&stream);
         let from_content = Promotion::content(
             "Order",
-            engine.compile(&Path::new("whole", "")).expect("compiles"),
+            engine
+                .compile(&Path::new("whole", ""))
+                .expect("the whole Stream's path should compile"),
         );
         let header = Promotion::context("Channel", "http.x-channel");
         let context =
@@ -130,9 +140,11 @@ mod tests {
         let promoted = header
             .promote(
                 &content,
-                from_content.promote(&content, context).expect("promotes"),
+                from_content
+                    .promote(&content, context)
+                    .expect("the value should be promoted"),
             )
-            .expect("promotes");
+            .expect("the value should be promoted");
         assert_eq!(
             promoted.get("Order"),
             Some(&ScalarValue::Text("A-1".into()))
@@ -144,7 +156,7 @@ mod tests {
         let absent = Promotion::context("Missing", "nothing");
         let unchanged = absent
             .promote(&content, MessageContext::new())
-            .expect("promotes");
+            .expect("the value should be promoted");
         assert_eq!(unchanged.get("Missing"), None);
         assert_eq!(absent.property(), "Missing");
     }
