@@ -135,13 +135,13 @@ mod tests {
                 .expect("the whole Stream's path should compile"),
         );
         let header = Promotion::context("Channel", "http.x-channel");
-        let context =
+        let arrived =
             MessageContext::new().with_value("http.x-channel", ScalarValue::Text("web".into()));
         let promoted = header
             .promote(
                 &content,
                 from_content
-                    .promote(&content, context)
+                    .promote(&content, arrived)
                     .expect("the value should be promoted"),
             )
             .expect("the value should be promoted");
