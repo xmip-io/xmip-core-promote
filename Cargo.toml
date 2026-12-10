@@ -28,3 +28,4 @@ contract = { workspace = true, optional = true }
 stream = { workspace = true }
 
 [lints]
+workspace = true
